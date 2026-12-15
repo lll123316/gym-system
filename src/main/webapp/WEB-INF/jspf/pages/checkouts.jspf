@@ -1,0 +1,59 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 退场记录 ==================== -->
+<div class="page" id="page-checkouts">
+    <div class="page-header">
+        <h2>🚪 退场记录</h2>
+        <div class="tools">
+            <input type="date" id="checkoutStartDate" title="退场开始日期">
+            <span style="color:#6b7280;">至</span>
+            <input type="date" id="checkoutEndDate" title="退场结束日期">
+            <input type="text" id="checkoutKeyword" placeholder="姓名 / 手机 / 编号 / 操作员" onkeyup="if(event.key==='Enter') loadCheckoutRecords()">
+            <select id="checkoutTypeFilter">
+                <option value="">全部类型</option>
+                <option value="会员核销">会员核销</option>
+                <option value="散客门票">散客门票</option>
+            </select>
+            <button class="btn btn-primary" onclick="loadCheckoutRecords()">查询</button>
+            <button class="btn btn-default" onclick="resetCheckoutFilters()">重置</button>
+            <button class="btn btn-success" onclick="exportCheckoutRecords()">导出 CSV</button>
+        </div>
+    </div>
+    <div class="stat-cards" id="checkoutStats"></div>
+    <div class="panel">
+        <div class="panel-head">
+            <h3><i>🟢</i>当前在场（今日入场未退场）</h3>
+            <span class="sub" id="pendingResultTip">加载中...</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>入场时间</th><th>姓名</th><th>会员编号</th><th>手机号</th>
+                    <th>类型</th><th>卡类型 / 剩余次数</th><th>入场操作员</th><th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="pendingTableBody"><tr><td colspan="8" class="empty-tip">加载中...</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="pendingPager"></div>
+    </div>
+    <div class="panel">
+        <div class="panel-head">
+            <h3><i>📋</i>退场明细</h3>
+            <span class="sub" id="checkoutResultTip">加载中...</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>退场时间</th><th>入场时间</th><th>姓名</th><th>会员编号</th><th>手机号</th>
+                    <th>类型</th><th>卡类型 / 剩余次数</th><th>停留时长</th>
+                    <th>入场操作员</th><th>退场操作员</th>
+                </tr>
+                </thead>
+                <tbody id="checkoutTableBody"><tr><td colspan="10" class="empty-tip">加载中...</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="checkoutPager"></div>
+    </div>
+</div>

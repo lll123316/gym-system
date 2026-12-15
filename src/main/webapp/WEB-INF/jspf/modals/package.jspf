@@ -1,0 +1,26 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 套餐管理 ==================== -->
+<div class="modal" id="packageModal">
+    <div class="modal-box wide">
+<div class="modal-head"><span id="packageModalTitle">新增会员卡套餐</span><button class="x" onclick="closeModal('packageModal')">×</button></div>
+<div class="modal-body">
+    <input type="hidden" id="packageId" value="0">
+    <div class="form-grid">
+        <div class="form-row"><label>套餐名称 <em>*</em></label><input type="text" id="pkgName" placeholder="如：月卡畅练"></div>
+        <div class="form-row"><label>卡类型</label>
+            <select id="pkgCardType"><option value="次卡">次卡</option><option value="月卡">月卡</option><option value="季卡">季卡</option><option value="年卡">年卡</option><option value="私教课包">私教课包</option><option value="储值卡">储值卡</option></select>
+        </div>
+        <div class="form-row"><label>售价 <em>*</em></label><input type="number" id="pkgPrice" min="0" step="0.01" placeholder="0.00"></div>
+        <div class="form-row"><label>次数</label><input type="number" id="pkgTimes" value="0" min="0" placeholder="0 表示不限次"></div>
+        <div class="form-row"><label>有效天数</label><input type="number" id="pkgValidDays" value="30" min="1"></div>
+        <div class="form-row"><label>适用人群</label><input type="text" id="pkgCrowd" placeholder="如：上班族 / 学生"></div>
+        <div class="form-row"><label>赠送商品明细</label><input type="text" id="pkgItems" placeholder="蛋白粉×1,矿泉水×2"></div>
+    </div>
+    <div class="form-row"><label>套餐描述</label><textarea id="pkgDesc" placeholder="套餐权益说明"></textarea></div>
+</div>
+<div class="modal-foot">
+    <button class="btn btn-default" onclick="closeModal('packageModal')">取消</button>
+    <button class="btn btn-success" onclick="savePackage()">保存套餐</button>
+</div>
+    </div>
+</div>

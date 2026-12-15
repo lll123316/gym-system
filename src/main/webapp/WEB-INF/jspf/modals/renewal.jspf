@@ -1,0 +1,33 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 办卡 / 续费 / 买课 ==================== -->
+<div class="modal" id="renewModal">
+    <div class="modal-box wide">
+<div class="modal-head"><span>办卡 / 续费 / 买课</span><button class="x" onclick="closeModal('renewModal')">×</button></div>
+<div class="modal-body">
+    <input type="hidden" id="renewMemberId" value="0">
+    <div class="cart-member" id="renewMemberInfo" style="margin-bottom:12px;"><span>请选择会员</span></div>
+    <div class="form-row"><label>选择会员卡套餐 <em>*</em></label>
+        <div class="pkg-grid" id="renewPackageGrid"><div class="empty-tip" style="grid-column:1/-1;">加载套餐中...</div></div>
+        <div class="pkg-detail-box" id="renewPackageDetail" style="display:none;"></div>
+    </div>
+    <div class="form-grid">
+        <div class="form-row"><label>支付方式</label>
+            <select id="renewPayMethod">
+                <option value="微信">微信支付</option>
+                <option value="支付宝">支付宝</option>
+                <option value="现金">现金</option>
+                <option value="银行卡">银行卡</option>
+                <option value="储值余额">储值卡余额</option>
+            </select>
+        </div>
+        <div class="form-row"><label>经办人</label><input type="text" value="<%= username %>" disabled></div>
+    </div>
+    <div class="form-row"><label>备注</label><input type="text" id="renewRemark" placeholder="可选"></div>
+    <div style="text-align:right;font-size:14px;">应收金额：<span class="text-red text-bold" id="renewAmount" style="font-size:22px;">¥0.00</span></div>
+</div>
+<div class="modal-foot">
+    <button class="btn btn-default" onclick="closeModal('renewModal')">取消</button>
+    <button class="btn btn-success" onclick="submitRenew()">确认收款</button>
+</div>
+    </div>
+</div>

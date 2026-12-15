@@ -1,0 +1,9 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 套餐明细 ==================== -->
+<div class="modal" id="packageDetailModal">
+    <div class="modal-box">
+<div class="modal-head"><span id="packageDetailTitle">套餐明细</span><button class="x" onclick="closeModal('packageDetailModal')">×</button></div>
+<div class="modal-body" id="packageDetailContent">加载中...</div>
+<div class="modal-foot"><button class="btn btn-default" onclick="closeModal('packageDetailModal')">关闭</button></div>
+    </div>
+</div>

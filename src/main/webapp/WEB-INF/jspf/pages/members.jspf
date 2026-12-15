@@ -1,0 +1,32 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 会员管理 ==================== -->
+<div class="page" id="page-member">
+    <div class="page-header">
+        <h2>👥 会员管理</h2>
+        <div class="tools">
+            <input type="text" id="memberPageSearch" placeholder="姓名 / 手机 / 编号" onkeydown="if(event.key==='Enter') loadMemberPage()">
+            <select id="memberCardTypeFilter" onchange="loadMemberPage()" title="按卡类型筛选">
+                <option value="">全部卡类型</option>
+                <option value="月卡">月卡</option>
+                <option value="季卡">季卡</option>
+                <option value="年卡">年卡</option>
+                <option value="次卡">次卡</option>
+                <option value="私教课包">私教课包</option>
+                <option value="储值卡">储值卡</option>
+            </select>
+            <select id="memberSort" onchange="loadMemberPage()" title="排序">
+                <option value="">默认排序</option>
+                <option value="expire">到期最近优先</option>
+                <option value="visit">最近入场优先</option>
+                <option value="times">剩余次数最少</option>
+                <option value="created">最近办卡优先</option>
+                <option value="name">按姓名</option>
+            </select>
+            <button class="btn btn-default" onclick="loadMemberPage()">搜索</button>
+            <button class="btn btn-success" onclick="showAddMemberModal()">＋ 新增会员</button>
+        </div>
+    </div>
+    <div class="chip-row" id="memberFilterChips"></div>
+    <div class="member-grid" id="memberGrid"></div>
+    <div class="pager member-pager" id="memberPager"></div>
+</div>

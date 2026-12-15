@@ -1,0 +1,33 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 会员要上的课程 ==================== -->
+<div class="modal" id="memberCoursesModal">
+    <div class="modal-box wide">
+        <div class="modal-head"><span id="memberCoursesTitle">会员要上的课程</span><button class="x" onclick="closeModal('memberCoursesModal')">×</button></div>
+        <div class="modal-body">
+            <div class="course-detail-meta" id="memberCoursesMeta"></div>
+            <div class="member-course-summary" id="memberCoursesSummary"></div>
+            <div class="member-courses-tools">
+                <input type="text" id="memberCoursesKeyword"
+                       placeholder="模糊搜索：课程 / 教练 / 状态，空格分隔多词"
+                       title="支持模糊查询：输入部分文字即可，多个关键词用空格分隔（需同时满足）"
+                       oninput="scheduleMemberCoursesSearch()"
+                       onkeydown="if(event.key==='Enter'){filterMemberCourses();}else if(event.key==='Escape'){clearMemberCoursesKeyword();}">
+                <button class="btn btn-primary btn-sm" onclick="filterMemberCourses()">查询</button>
+                <button class="btn btn-default btn-sm" onclick="resetMemberCoursesSearch()" title="清空搜索词并回到第一页">重置</button>
+                <span class="member-courses-tip" id="memberCoursesFilterTip"></span>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr><th>#</th><th>日期</th><th>时间</th><th>课程</th><th>教练</th><th>场地</th><th>状态</th><th>备注</th></tr>
+                    </thead>
+                    <tbody id="memberCoursesBody"></tbody>
+                </table>
+            </div>
+            <div class="pager" id="memberCoursesPager"></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('memberCoursesModal')">关闭</button>
+        </div>
+    </div>
+</div>

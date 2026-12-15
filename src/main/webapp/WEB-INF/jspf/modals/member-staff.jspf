@@ -1,0 +1,19 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 会员：选择教练 / 会籍 ==================== -->
+<div class="modal" id="memberStaffModal">
+    <div class="modal-box">
+        <div class="modal-head"><span id="memberStaffTitle">选择教练</span><button class="x" onclick="closeModal('memberStaffModal')">×</button></div>
+        <div class="modal-body">
+            <div class="form-row">
+                <input type="text" id="memberStaffSearch" autocomplete="off"
+                       placeholder="输入姓名模糊搜索"
+                       oninput="renderMemberStaffCandidates()">
+            </div>
+            <div class="pick-list" id="memberStaffList"><div class="empty-tip">员工加载中...</div></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="clearMemberStaff()">清空</button>
+            <button class="btn btn-default" onclick="closeModal('memberStaffModal')">取消</button>
+        </div>
+    </div>
+</div>

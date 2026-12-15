@@ -1,0 +1,41 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 入场核销记录 ==================== -->
+<div class="page" id="page-checkins">
+    <div class="page-header">
+        <h2>🧾 入场核销记录</h2>
+        <div class="tools">
+            <input type="date" id="checkinStartDate" title="开始日期">
+            <span style="color:#6b7280;">至</span>
+            <input type="date" id="checkinEndDate" title="结束日期">
+            <input type="text" id="checkinKeyword" placeholder="姓名 / 手机 / 编号 / 操作员" onkeyup="if(event.key==='Enter') loadCheckinRecords()">
+            <select id="checkinTypeFilter">
+                <option value="">全部类型</option>
+                <option value="会员核销">会员核销</option>
+                <option value="散客门票">散客门票</option>
+            </select>
+            <button class="btn btn-primary" onclick="loadCheckinRecords()">查询</button>
+            <button class="btn btn-default" onclick="resetCheckinFilters()">重置</button>
+            <button class="btn btn-success" onclick="exportCheckinRecords()">导出 CSV</button>
+        </div>
+    </div>
+    <div class="stat-cards" id="checkinStats"></div>
+    <div class="panel">
+        <div class="panel-head">
+            <h3><i>📋</i>核销明细</h3>
+            <span class="sub" id="checkinResultTip">加载中...</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>入场时间</th><th>姓名</th><th>会员编号</th><th>手机号</th>
+                    <th>类型</th><th>卡类型 / 剩余次数</th><th>金额</th>
+                    <th>支付方式</th><th>操作员</th><th>退场状态</th><th>备注</th>
+                </tr>
+                </thead>
+                <tbody id="checkinTableBody"><tr><td colspan="11" class="empty-tip">加载中...</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="checkinPager"></div>
+    </div>
+</div>

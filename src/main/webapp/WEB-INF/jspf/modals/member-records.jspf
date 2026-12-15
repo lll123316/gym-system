@@ -1,0 +1,118 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 会员档案（360：持卡 / 体测 / 跟进 / 订单 / 课程 / 入场 / 卡流水） ==================== -->
+<div class="modal" id="memberRecordsModal">
+    <div class="modal-box xwide">
+        <div class="modal-head">
+            <span id="memberRecordsTitle">会员档案</span>
+            <div class="profile-head-actions">
+                <button class="btn btn-sm btn-success" id="profileRenewBtn" onclick="profileRenew()">办卡 / 续费</button>
+                <button class="btn btn-sm btn-default" id="profileEditBtn" onclick="profileEdit()">编辑资料</button>
+                <button class="x" onclick="closeModal('memberRecordsModal')">×</button>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="profile-meta" id="memberRecordsMeta"></div>
+
+            <div class="profile-section">
+                <div class="profile-sec-head">
+                    <h4>💳 持卡</h4>
+                    <button class="btn btn-sm btn-default" id="profileRechargeBtn" onclick="profileOpenRecharge()">＋ 储值充值</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>卡类型 / 套餐</th><th>次数 / 余额</th><th>有效期</th><th>状态</th><th>操作</th></tr></thead>
+                        <tbody id="profileCardsBody"><tr><td colspan="5" class="empty-tip">加载中...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                <div class="profile-section">
+                    <div class="profile-sec-head">
+                        <h4>🧪 体测记录</h4>
+                        <button class="btn btn-sm btn-default" onclick="toggleMeasureForm()">＋ 录入体测</button>
+                    </div>
+                    <div class="profile-inline-form" id="measureForm" style="display:none;">
+                        <div class="measure-grid">
+                            <input type="date" id="measureDate" title="测量日期">
+                            <input type="number" id="measureWeight" step="0.1" placeholder="体重kg">
+                            <input type="number" id="measureBodyFat" step="0.1" placeholder="体脂%">
+                            <input type="number" id="measureHeight" placeholder="身高cm">
+                            <input type="number" id="measureWaist" step="0.1" placeholder="腰围cm">
+                            <input type="number" id="measureChest" step="0.1" placeholder="胸围cm">
+                            <input type="number" id="measureHip" step="0.1" placeholder="臀围cm">
+                            <input type="number" id="measureArm" step="0.1" placeholder="臂围cm">
+                        </div>
+                        <div class="measure-actions">
+                            <input type="text" id="measureRemark" placeholder="备注（可选）">
+                            <button class="btn btn-sm btn-primary" onclick="saveMeasure()">保存体测</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>日期</th><th>体重(kg)</th><th>体脂(%)</th><th>腰/胸/臀/臂(cm)</th><th>记录人</th></tr></thead>
+                            <tbody id="memberRecordsMeasuresBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-sec-head"><h4>📞 跟进记录</h4><span class="sub">回访 / 约课 / 续费提醒</span></div>
+                    <div class="profile-inline-form" id="followForm">
+                        <input type="text" id="memberFollowContent" placeholder="跟进内容">
+                        <input type="datetime-local" id="memberFollowNext" title="下次跟进时间（可选）">
+                        <button class="btn btn-sm btn-primary" onclick="saveMemberFollow()">添加跟进</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>时间</th><th>内容</th><th>下次跟进</th><th>记录人</th></tr></thead>
+                            <tbody id="memberRecordsFollowsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-sec-head"><h4>🧾 订单流水</h4></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>订单号</th><th>类型</th><th>明细</th><th>实收</th><th>优惠</th><th>支付方式</th><th>状态</th><th>时间</th></tr></thead>
+                        <tbody id="memberRecordsOrdersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-sec-head"><h4>📅 预约课程</h4></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>课程</th><th>教练</th><th>场地</th><th>日期</th><th>时间</th><th>金额</th><th>状态</th></tr></thead>
+                        <tbody id="memberRecordsBookingsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-sec-head"><h4>🚪 入场记录</h4></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>入场时间</th><th>类型</th><th>卡类型</th><th>剩余次数</th><th>退场时间</th></tr></thead>
+                        <tbody id="memberRecordsCheckinsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-sec-head"><h4>📒 卡流水</h4><span class="sub">办卡 / 充值 / 扣次 / 消费 / 退款 / 冻结</span></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>时间</th><th>类型</th><th>金额</th><th>次数</th><th>余额</th><th>操作人</th><th>备注</th></tr></thead>
+                        <tbody id="memberRecordsFlowsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('memberRecordsModal')">关闭</button>
+        </div>
+    </div>
+</div>

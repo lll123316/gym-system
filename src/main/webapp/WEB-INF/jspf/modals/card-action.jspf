@@ -1,0 +1,44 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 会员卡操作：充值 / 停卡 / 恢复 / 转卡 / 退卡 ==================== -->
+<div class="modal" id="cardActionModal">
+    <div class="modal-box">
+        <div class="modal-head"><span id="cardActionTitle">会员卡操作</span><button class="x" onclick="closeModal('cardActionModal')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="cardActionMode" value="">
+            <input type="hidden" id="cardActionCardId" value="0">
+            <input type="hidden" id="cardActionMemberId" value="0">
+            <div class="card-action-info" id="cardActionInfo"></div>
+            <div id="cardActRecharge" style="display:none;">
+                <div class="form-grid">
+                    <div class="form-row"><label>充值金额（元）<em>*</em></label><input type="number" id="rechargeAmount" min="0.01" step="0.01" placeholder="0.00"></div>
+                    <div class="form-row"><label>赠送金额（元）</label><input type="number" id="rechargeBonus" min="0" step="0.01" value="0"></div>
+                </div>
+                <div class="form-row"><label>支付方式</label>
+                    <select id="rechargePay"><option>微信</option><option>支付宝</option><option>现金</option><option>银行卡</option></select>
+                </div>
+            </div>
+            <div id="cardActFreeze" style="display:none;">
+                <div class="form-row"><label>停卡原因（可选）</label><input type="text" id="freezeRemark" placeholder="出差 / 受伤等"></div>
+            </div>
+            <div id="cardActResume" style="display:none;">
+                <div class="sub">恢复后有效期按冻结天数自动顺延。</div>
+            </div>
+            <div id="cardActTransfer" style="display:none;">
+                <div class="form-row"><label>接收会员 <em>*</em></label>
+                    <input type="text" id="transferKeyword" placeholder="输入姓名 / 手机 / 编号搜索" oninput="searchTransferTargets()">
+                    <input type="hidden" id="transferTargetId" value="0">
+                    <div class="pick-list" id="transferTargetList"></div>
+                    <div class="staff-pick-picked" id="transferPicked"></div>
+                </div>
+            </div>
+            <div id="cardActRefund" style="display:none;">
+                <div class="form-row"><label>退卡原因 <em>*</em></label><input type="text" id="cardRefundReason" placeholder="如：搬家 / 身体原因"></div>
+                <div class="sub">未使用的卡按原订单金额退款；已使用过的卡不可直接退。</div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('cardActionModal')">取消</button>
+            <button class="btn btn-success" id="cardActionSubmitBtn" onclick="submitCardAction()">确认</button>
+        </div>
+    </div>
+</div>
