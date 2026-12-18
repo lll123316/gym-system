@@ -1,0 +1,27 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 手动修改预约状态 ==================== -->
+<div class="modal" id="courseStatusModal">
+    <div class="modal-box">
+        <div class="modal-head"><span>修改预约状态</span><button class="x" onclick="closeModal('courseStatusModal')">×</button></div>
+        <div class="modal-body">
+            <div class="course-detail-meta" id="courseStatusMeta"></div>
+            <div class="form-row">
+                <label>选择新的预约状态</label>
+                <div class="course-status-options" id="courseStatusOptions">
+                    <label class="course-status-option"><input type="radio" name="courseStatusPick" value="已预约" onchange="onBookingStatusPickChange()"><span>已预约</span></label>
+                    <label class="course-status-option"><input type="radio" name="courseStatusPick" value="已核销" onchange="onBookingStatusPickChange()"><span>已核销</span></label>
+                    <label class="course-status-option"><input type="radio" name="courseStatusPick" value="已取消" onchange="onBookingStatusPickChange()"><span>已取消</span></label>
+                </div>
+            </div>
+            <div class="form-row">
+                <label>备注（可选，最多 255 字）</label>
+                <textarea id="courseStatusRemark" maxlength="255" placeholder="如：会员请假、电话确认到场、课程调整等，不清楚可不填"></textarea>
+            </div>
+            <div class="course-status-tip" id="courseStatusTip"></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('courseStatusModal')">取消</button>
+            <button class="btn btn-primary" onclick="saveBookingStatusManual()">保存状态</button>
+        </div>
+    </div>
+</div>

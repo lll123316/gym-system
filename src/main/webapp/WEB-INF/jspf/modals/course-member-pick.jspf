@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 核销选择同名会员 ==================== -->
+<div class="modal" id="courseMemberPickModal">
+    <div class="modal-box">
+        <div class="modal-head"><span>选择本次核销的会员</span><button class="x" onclick="closeModal('courseMemberPickModal')">×</button></div>
+        <div class="modal-body">
+            <div class="course-detail-meta" id="courseMemberPickMeta"></div>
+            <div class="pick-list" id="courseMemberPickList"></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('courseMemberPickModal')">取消</button>
+        </div>
+    </div>
+</div>

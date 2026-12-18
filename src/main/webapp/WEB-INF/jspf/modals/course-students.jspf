@@ -1,0 +1,22 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 同课学员（课程 / 教练 / 学员名单） ==================== -->
+<div class="modal" id="courseStudentsModal">
+    <div class="modal-box wide">
+        <div class="modal-head"><span id="courseStudentsTitle">课程学员名单</span><button class="x" onclick="closeModal('courseStudentsModal')">×</button></div>
+        <div class="modal-body">
+            <div class="course-detail-meta" id="courseStudentsMeta"></div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>#</th><th>会员</th><th>金额</th><th>状态</th><th>备注</th><th>操作</th></tr></thead>
+                    <tbody id="courseStudentsBody"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="batchAddFromCourseModal()">批量添加学员</button>
+            <button class="btn btn-primary" onclick="addStudentFromCourseModal()">＋ 添加学员</button>
+
+            <button class="btn btn-default" onclick="closeModal('courseStudentsModal')">关闭</button>
+        </div>
+    </div>
+</div>

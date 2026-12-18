@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 批量添加上课学员 ==================== -->
+<div class="modal" id="batchAddModal">
+    <div class="modal-box wide">
+        <div class="modal-head"><span>批量添加上课学员</span><button class="x" onclick="closeModal('batchAddModal')">×</button></div>
+        <div class="modal-body">
+            <div class="course-detail-meta" id="batchAddMeta"></div>
+            <div class="schedule-query-tools pick-tools">
+                <input type="text" id="batchAddSearch" placeholder="姓名 / 手机 / 编号" oninput="renderBatchAddMembers()">
+                <button class="btn btn-default btn-sm" onclick="toggleBatchAddAll(true)">全选可添加</button>
+                <button class="btn btn-default btn-sm" onclick="toggleBatchAddAll(false)">清空勾选</button>
+                <span class="pick-count" id="batchAddCount">已勾选 0 人</span>
+            </div>
+            <div class="pick-list" id="batchAddMemberList"><div class="empty-tip">会员列表加载中...</div></div>
+            <div class="form-row" style="margin-top:10px;">
+                <label>其他学员姓名（每行一个，或用逗号 / 顿号分隔）</label>
+                <textarea id="batchAddExtraNames" placeholder="多个姓名用逗号或换行分隔"></textarea>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('batchAddModal')">取消</button>
+            <button class="btn btn-primary" onclick="saveBatchAdd()">确认添加</button>
+        </div>
+    </div>
+</div>

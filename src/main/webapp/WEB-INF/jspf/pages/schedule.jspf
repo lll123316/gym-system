@@ -1,0 +1,80 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 课程排期 ==================== -->
+<div class="page" id="page-schedule">
+    <div class="page-header">
+        <h2>📅 课程与场地排期</h2>
+        <div class="tools">
+            <button class="btn btn-primary" onclick="openBookingModal()">＋ 新增排课</button>
+        </div>
+    </div>
+    <div class="room-strip" id="roomStrip"></div>
+    <div class="panel">
+        <div class="panel-head">
+            <h3>当日预约明细</h3>
+            <div class="schedule-query-tools">
+                <input type="date" id="scheduleDate" onchange="loadBookingDetail()" title="切换当日预约明细日期">
+                <input type="text" id="bookingDetailKeyword" placeholder="课程 / 教练 / 场地 / 学员 / 状态"
+                       onkeydown="if(event.key==='Enter'){filterBookingDetail();}else if(event.key==='Escape'){clearBookingDetailKeyword();}" title="输入关键字筛选当日预约明细">
+                <button class="btn btn-primary btn-sm" onclick="filterBookingDetail()">查询</button>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr><th>时间</th><th>场地</th><th>课程</th><th>教练</th><th>会员</th><th>金额</th><th>状态</th><th>备注</th><th>操作</th></tr>
+                </thead>
+                <tbody id="bookingTableBody"><tr><td colspan="9" class="empty-tip">加载中...</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="bookingPager"></div>
+    </div>
+
+    <!-- 课程 / 教练 / 学员查询：同一门课多名学员按课程场次归组展示 -->
+    <div class="panel">
+        <div class="panel-head">
+            <h3>👥 课程学员查询（教练与报名会员）</h3>
+            <div class="schedule-query-tools">
+                <input type="date" id="courseQueryDate" onchange="loadCourseGroups()" title="课程查询日期">
+                <input type="text" id="courseQueryKeyword" placeholder="课程 / 教练 / 场地 / 学员"
+                       onkeydown="if(event.key==='Enter'){loadCourseGroups();}">
+                <button class="btn btn-default btn-sm" onclick="clearCourseQueryDate()">全部日期</button>
+                <button class="btn btn-primary btn-sm" onclick="loadCourseGroups()">查询</button>
+            </div>
+        </div>
+        <div class="course-groups" id="courseGroups"><div class="empty-tip">加载中...</div></div>
+        <div class="pager" id="courseGroupPager"></div>
+    </div>
+
+    <!-- 会员课程查询：仅私教课包显示并扣减课程剩余次数 -->
+    <div class="panel">
+        <div class="panel-head">
+            <h3>🎯 会员课程查询</h3>
+            <div class="schedule-query-tools">
+                <input type="text" id="memberCourseKeyword" class="wide-input"
+                       placeholder="姓名 / 手机 / 编号 / 课程 / 教练 / 场地（空格分隔多个关键词）"
+                       title="支持模糊查询：输入部分文字即可，多个关键词用空格分隔（需同时满足）"
+                       oninput="scheduleMemberCourseSearch()"
+                       onkeydown="if(event.key==='Enter'){loadMemberCourse();}else if(event.key==='Escape'){clearMemberCourseKeyword();}">
+                <select id="memberCourseCardFilter" onchange="loadMemberCourse()">
+                    <option value="">全部卡类型</option>
+                    <option value="私教课包">私教课包</option>
+                    <option value="有剩余">私教课包（有剩余）</option>
+                    <option value="次卡">次卡（仅入场）</option>
+                </select>
+                <label><input type="checkbox" id="memberCourseOnlyBooked" onchange="loadMemberCourse()"> 只看已选课会员</label>
+                <button class="btn btn-primary btn-sm" onclick="loadMemberCourse()">查询</button>
+                <button class="btn btn-default btn-sm" onclick="resetMemberCourseQuery()" title="重置关键词与筛选条件">重置</button>
+            </div>
+        </div>
+        <div class="member-course-query-tip" id="memberCourseSummary"></div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr><th>会员（点击查看所报课程）</th><th>持卡类型</th><th>私教剩余次数</th><th>卡到期日</th><th>所选课程</th><th>课程数</th></tr>
+                </thead>
+                <tbody id="memberCourseBody"><tr><td colspan="6" class="empty-tip">点击「查询」查看会员课程</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="memberCoursePager"></div>
+    </div>
+</div>
