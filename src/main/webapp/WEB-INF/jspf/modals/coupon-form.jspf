@@ -1,0 +1,26 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 优惠券编辑 ==================== -->
+<div class="modal" id="couponModal">
+    <div class="modal-box">
+        <div class="modal-head"><span id="couponModalTitle">新增优惠券</span><button class="x" onclick="closeModal('couponModal')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="couponId" value="0">
+            <div class="form-grid">
+                <div class="form-row"><label>券码 <em>*</em></label><input type="text" id="couponCode" maxlength="30" placeholder="如 VIP88（字母/数字）"></div>
+                <div class="form-row"><label>名称</label><input type="text" id="couponName" placeholder="如 老会员回馈"></div>
+                <div class="form-row"><label>类型</label>
+                    <select id="couponType" onchange="onCouponTypeChange()"><option value="满减">满减（元）</option><option value="折扣">折扣（如 8.8）</option></select>
+                </div>
+                <div class="form-row"><label id="couponValueLabel">减免金额（元）<em>*</em></label><input type="number" id="couponValue" step="0.01" min="0" placeholder="0.00"></div>
+                <div class="form-row"><label>最低消费（元）</label><input type="number" id="couponMin" step="0.01" min="0" value="0"></div>
+                <div class="form-row"><label>发放数量</label><input type="number" id="couponQty" min="1" value="100"></div>
+                <div class="form-row"><label>生效日期</label><input type="date" id="couponValidFrom"></div>
+                <div class="form-row"><label>失效日期</label><input type="date" id="couponValidTo"></div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('couponModal')">取消</button>
+            <button class="btn btn-success" onclick="saveCoupon()">保存优惠券</button>
+        </div>
+    </div>
+</div>

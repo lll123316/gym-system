@@ -1,0 +1,23 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 办卡订单：添加教练 / 会籍 ==================== -->
+<div class="modal" id="orderStaffModal">
+    <div class="modal-box wide">
+        <div class="modal-head"><span>添加教练 / 会籍</span><button class="x" onclick="closeModal('orderStaffModal')">×</button></div>
+        <div class="modal-body">
+            <div class="course-detail-meta" id="orderStaffMeta"></div>
+            <div class="form-row">
+                <label>搜索教练 / 会籍姓名</label>
+                <input type="text" id="orderStaffSearch" autocomplete="off"
+                       placeholder="输入姓名模糊查询，如：张 / 诸葛"
+                       oninput="renderOrderStaffCandidates()"
+                       onkeydown="if(event.key==='Enter'){saveOrderStaff();}">
+            </div>
+            <div class="pick-list" id="orderStaffList"><div class="empty-tip">员工加载中...</div></div>
+            <div class="field-hint" id="orderStaffHint"></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('orderStaffModal')">取消</button>
+            <button class="btn btn-primary" onclick="saveOrderStaff()">确认添加</button>
+        </div>
+    </div>
+</div>

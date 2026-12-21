@@ -1,0 +1,135 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 前台收银 ==================== -->
+<div class="page active" id="page-main">
+    <div class="main-layout">
+        <section class="workspace">
+            <div class="panel">
+                <div class="panel-head">
+                    <h3><i>🔎</i>会员核销 / 入场</h3>
+                    <span class="sub">支持姓名、手机号、卡号查询</span>
+                </div>
+                <div class="panel-body">
+                    <div class="search-row">
+                        <input type="text" id="memberSearchInput" placeholder="姓名 / 手机 / 编号" onkeyup="if(event.key==='Enter') searchMemberForCheckin()">
+                        <button class="btn btn-primary" onclick="searchMemberForCheckin()">查询会员</button>
+                        <button class="btn btn-default" onclick="showAddMemberModal()">＋ 新增会员</button>
+                    </div>
+                    <div class="member-result" id="memberResult">
+                        <div class="empty-tip">输入关键字查询会员，可办理入场核销、办卡续费或加入购物车。</div>
+                    </div>
+                    <div class="pager" id="memberResultPager"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h3><i>🔥</i>高频热销商品</h3>
+                    <div class="panel-head-actions">
+                        <span class="sub">点击商品即可加入右侧购物车</span>
+                        <button class="btn btn-sm btn-default panel-toggle" id="hotProductsToggleBtn" onclick="toggleOtherProducts()" aria-controls="otherProductsWrap" aria-expanded="false" title="展开非热销商品" style="display:none;">非热销商品 ▸</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="hot-grid" id="hotProducts">
+                        <div class="empty-tip" style="grid-column:1/-1;">加载商品中...</div>
+                    </div>
+                    <div class="other-products collapsed" id="otherProductsWrap">
+                        <div class="other-products-title">非热销商品 <span class="sub">点击展开后同样可点选加入购物车</span></div>
+                        <div class="hot-grid" id="otherProducts"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head"><h3><i>⚡</i>快捷业务</h3></div>
+                <div class="panel-body">
+                    <div class="quick-actions">
+                        <button class="quick-btn orange" onclick="showWalkinModal()">散客门票<small>临时入场登记</small></button>
+                        <button class="quick-btn green" onclick="showRenewModal()">办卡 / 续费<small>会员卡套餐售卖</small></button>
+                        <button class="quick-btn" onclick="showAddMemberModal()">新增会员<small>录入基础资料</small></button>
+                        <button class="quick-btn purple" onclick="openBookingModal()">教练排课<small>课程与场地预约</small></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <h3><i>📋</i>今日入场记录</h3>
+                    <div style="display:flex;gap:6px;">
+                        <button class="btn btn-sm btn-default" onclick="loadDashboard(true)">刷新</button>
+                        <button class="btn btn-sm btn-primary" onclick="switchPage('checkins')">查看全部</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>时间</th><th>会员</th><th>类型</th><th>详情</th><th>操作员</th><th>操作</th></tr></thead>
+                        <tbody id="todayCheckInsBody"><tr><td colspan="6" class="empty-tip">加载中...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="pager" id="todayCheckInPager"></div>
+            </div>
+        </section>
+
+        <div class="side-column">
+            <div class="panel side-schedule">
+                <div class="panel-head">
+                    <h3 onclick="toggleSchedulePanel()" title="点击展开 / 收起"><i>📅</i>今日课程 / 场地</h3>
+                    <div class="panel-head-actions">
+                        <button class="btn btn-sm btn-default panel-toggle" id="scheduleToggleBtn" onclick="toggleSchedulePanel()" aria-controls="todayBookings" aria-expanded="true" title="收起今日课程 / 场地">收起 ▾</button>
+                        <button class="btn btn-sm btn-default" onclick="openBookingModal()">＋ 排课</button>
+                    </div>
+                </div>
+                <div class="timeline" id="todayBookings">
+                    <div class="empty-tip">加载中...</div>
+                </div>
+                <div class="pager pager-sm side-pager" id="todayBookingPager"></div>
+            </div>
+
+            <aside class="cashier">
+                <div class="cashier-head">
+                    <h3>🛒 收银台</h3>
+                    <span class="badge-count" id="cartCount">0 件</span>
+                </div>
+                <div class="cashier-scroll">
+                    <div class="cart-member empty" id="cartMemberBar">
+                        <span>未关联会员</span>
+                        <button class="btn btn-sm btn-default" onclick="focusMemberSearch()">选择会员</button>
+                    </div>
+                    <div id="cartItems">
+                        <div class="cart-empty">购物车为空<br>点击左侧热销商品加入</div>
+                    </div>
+                </div>
+                <div class="pager pager-sm cart-pager" id="cartPager"></div>
+                <div class="cart-summary">
+                    <div class="cart-total-row">
+                        <span>合计金额</span>
+                        <span class="total" id="cartTotal">¥0.00</span>
+                    </div>
+                    <div class="cashier-fields">
+                        <select id="payMethod" title="支付方式">
+                            <option value="微信">微信支付</option>
+                            <option value="支付宝">支付宝</option>
+                            <option value="现金">现金</option>
+                            <option value="银行卡">银行卡</option>
+                            <option value="储值余额">储值卡余额</option>
+                        </select>
+                        <select id="orderType" title="业务类型" style="display:none;">
+                            <option value="零售">商品零售</option>
+                        </select>
+                        <input type="text" id="cartCouponCode" placeholder="优惠券码（可选）" maxlength="30" style="text-transform:uppercase;">
+                    </div>
+                    <div class="cashier-fields" style="grid-template-columns:1fr;">
+                        <input type="number" id="cartDiscount" min="0" step="0.01" placeholder="手工优惠金额（元，可选）">
+                    </div>
+                    <div class="cashier-fields" style="grid-template-columns:1fr;">
+                        <input type="text" id="cartRemark" placeholder="备注（可选）">
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn btn-default" style="flex:1;" onclick="clearCart()">清空</button>
+                        <button class="btn btn-success" style="flex:2;" onclick="checkout()">确认结算</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>

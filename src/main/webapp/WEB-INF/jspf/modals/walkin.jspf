@@ -1,0 +1,22 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 散客门票 ==================== -->
+<div class="modal" id="walkinModal">
+    <div class="modal-box">
+<div class="modal-head"><span>散客门票登记</span><button class="x" onclick="closeModal('walkinModal')">×</button></div>
+<div class="modal-body">
+    <div class="form-grid">
+        <div class="form-row"><label>散客姓名 <em>*</em></label><input type="text" id="walkinName" placeholder="姓名"></div>
+        <div class="form-row"><label>手机号</label><input type="text" id="walkinPhone" placeholder="联系电话"></div>
+        <div class="form-row"><label>门票金额 <em>*</em></label><input type="number" id="walkinAmount" value="50" min="0" step="0.01"></div>
+        <div class="form-row"><label>支付方式</label>
+            <select id="walkinPayMethod"><option value="微信">微信支付</option><option value="支付宝">支付宝</option><option value="现金">现金</option><option value="银行卡">银行卡</option></select>
+        </div>
+    </div>
+    <div class="form-row"><label>备注</label><input type="text" id="walkinRemark" placeholder="如：单次体验、陪同等"></div>
+</div>
+<div class="modal-foot">
+    <button class="btn btn-default" onclick="closeModal('walkinModal')">取消</button>
+    <button class="btn btn-success" onclick="submitWalkin()">确认入场</button>
+</div>
+    </div>
+</div>

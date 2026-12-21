@@ -1,0 +1,12 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 小票 / 收款凭证 ==================== -->
+<div class="modal" id="receiptModal">
+    <div class="modal-box">
+        <div class="modal-head"><span id="receiptTitle">收款小票</span><button class="x" onclick="closeModal('receiptModal')">×</button></div>
+        <div class="modal-body" id="receiptContent"></div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('receiptModal')">关闭</button>
+            <button class="btn btn-primary" onclick="printReceipt()">🖨 打印小票</button>
+        </div>
+    </div>
+</div>

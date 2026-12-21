@@ -1,0 +1,13 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 订单明细 ==================== -->
+<div class="modal" id="orderDetailModal">
+    <div class="modal-box">
+<div class="modal-head"><span id="orderDetailTitle">订单明细</span><button class="x" onclick="closeModal('orderDetailModal')">×</button></div>
+<div class="modal-body" id="orderDetailContent">加载中...</div>
+<div class="modal-foot">
+    <button class="btn btn-primary" onclick="openReceipt(currentOrderId)">小票</button>
+    <button class="btn btn-danger" id="orderRefundBtn" style="display:none;" onclick="refundOrder()">退款</button>
+    <button class="btn btn-default" onclick="closeModal('orderDetailModal')">关闭</button>
+</div>
+    </div>
+</div>
