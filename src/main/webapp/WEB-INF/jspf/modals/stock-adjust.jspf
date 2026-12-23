@@ -1,0 +1,27 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 库存调整 ==================== -->
+<div class="modal" id="stockAdjustModal">
+    <div class="modal-box">
+        <div class="modal-head"><span id="stockAdjustTitle">库存调整</span><button class="x" onclick="closeModal('stockAdjustModal')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="stockProductId" value="0">
+            <div class="card-action-info" id="stockAdjustInfo"></div>
+            <div class="form-grid">
+                <div class="form-row"><label>操作类型</label>
+                    <select id="stockAdjustType" onchange="onStockAdjustTypeChange()">
+                        <option value="入库">采购入库（+）</option>
+                        <option value="出库">其他出库（−）</option>
+                        <option value="报损">报损（−）</option>
+                        <option value="盘点">盘点（直接设为）</option>
+                    </select>
+                </div>
+                <div class="form-row"><label id="stockAdjustQtyLabel">数量 <em>*</em></label><input type="number" id="stockAdjustQty" min="0" placeholder="0"></div>
+            </div>
+            <div class="form-row"><label>备注</label><input type="text" id="stockAdjustRemark" placeholder="如 供应商 / 损耗原因（可选）"></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('stockAdjustModal')">取消</button>
+            <button class="btn btn-success" onclick="submitStockAdjust()">确认调整</button>
+        </div>
+    </div>
+</div>

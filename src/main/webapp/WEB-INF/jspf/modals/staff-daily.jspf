@@ -1,0 +1,22 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 每日排班汇总 ==================== -->
+<div class="modal" id="staffDailyModal">
+    <div class="modal-box" style="width:880px;max-width:96vw;">
+        <div class="modal-head"><span>📅 每日排班汇总</span><button class="x" onclick="closeModal('staffDailyModal')">×</button></div>
+        <div class="modal-body">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                <button class="btn btn-sm btn-default" onclick="shiftStaffDailyDate(-1)">‹ 前一天</button>
+                <input type="date" id="staffDailyDate" onchange="loadStaffDaily()" style="padding:4px 6px;">
+                <button class="btn btn-sm btn-default" onclick="shiftStaffDailyDate(1)">后一天 ›</button>
+                <button class="btn btn-sm btn-primary" onclick="staffDailyGoToday()">今天</button>
+                <span class="sub-text" id="staffDailySummary" style="margin-left:auto;"></span>
+            </div>
+            <div id="staffDailyChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
+            <div id="staffDailyBox"><div class="empty-tip">加载中...</div></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('staffDailyModal')">关闭</button>
+            <button class="btn btn-primary" onclick="loadStaffDaily()">刷新</button>
+        </div>
+    </div>
+</div>

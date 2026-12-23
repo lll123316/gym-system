@@ -1,0 +1,57 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 经营看板 ==================== -->
+<div class="page" id="page-overview">
+    <div class="page-header">
+        <h2>📊 经营看板</h2>
+        <div class="tools">
+            <button class="btn btn-default" onclick="loadOverview()">刷新</button>
+            <button class="btn btn-primary" onclick="switchPage('main')">前台收银</button>
+            <button class="btn btn-success" onclick="showAddMemberModal()">＋ 新增会员</button>
+            <button class="btn btn-default" onclick="showRenewModal()">办卡 / 续费</button>
+        </div>
+    </div>
+    <div class="stat-cards" id="ovKpis">
+        <div class="empty-tip" style="grid-column:1/-1;">加载中...</div>
+    </div>
+    <div class="ov-grid">
+        <div class="panel ov-reminders">
+            <div class="panel-head">
+                <h3>🔔 提醒中心</h3>
+                <span class="sub" id="ovReminderSummary"></span>
+            </div>
+            <div class="chip-row" id="ovReminderTabs"></div>
+            <div class="ov-reminder-list" id="ovReminderList">
+                <div class="empty-tip">加载中...</div>
+            </div>
+        </div>
+        <div class="ov-side">
+            <div class="panel">
+                <div class="panel-head">
+                    <h3>📈 营收 / 入场统计</h3>
+                    <span class="sub" id="ovTrendSummary"></span>
+                </div>
+                <div class="panel-body">
+                    <div class="trend-tabs" id="ovTrendTabs">
+                        <button type="button" class="chip-btn active" data-mode="day" onclick="switchOvTrend('day')">近 7 日</button>
+                        <button type="button" class="chip-btn" data-mode="week" onclick="switchOvTrend('week')">周统计</button>
+                        <button type="button" class="chip-btn" data-mode="month" onclick="switchOvTrend('month')">月统计</button>
+                    </div>
+                    <div class="trend-cmp" id="ovTrendCompare"></div>
+                    <div class="trend-chart" id="ovTrend"><div class="empty-tip">加载中...</div></div>
+                    <div class="pager" id="ovTrendPager"></div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><h3>⚡ 快捷业务</h3></div>
+                <div class="panel-body">
+                    <div class="quick-actions ov-quick">
+                        <button class="quick-btn orange" onclick="showWalkinModal()">散客门票<small>临时入场登记</small></button>
+                        <button class="quick-btn green" onclick="showRenewModal()">办卡 / 续费<small>会员卡套餐售卖</small></button>
+                        <button class="quick-btn" onclick="openLeadForm()">登记线索<small>潜在会员跟进</small></button>
+                        <button class="quick-btn purple" onclick="switchPage('member')">会员档案<small>筛选 / 办卡 / 体测</small></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

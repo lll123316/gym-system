@@ -1,0 +1,44 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 员工批量管理 ==================== -->
+<div class="modal" id="staffBatchModal">
+    <div class="modal-box">
+        <div class="modal-head"><span>批量管理</span><button class="x" onclick="closeModal('staffBatchModal')">×</button></div>
+        <div class="modal-body">
+            <div class="form-row"><label>已选员工</label>
+                <div id="staffBatchSelected" class="sub-text" style="line-height:1.8;"></div>
+            </div>
+            <div class="form-row"><label>操作类型</label>
+                <select id="staffBatchAction" onchange="onStaffBatchActionChange()">
+                    <option value="schedule">批量排班（按日期安排班次）</option>
+                    <option value="status">批量修改今日状态</option>
+                    <option value="enable">批量设为在职</option>
+                    <option value="disable">批量设为离职</option>
+                    <option value="delete">批量删除员工</option>
+                </select>
+            </div>
+            <div id="staffBatchScheduleFields">
+                <div class="form-grid">
+                    <div class="form-row"><label>排班日期 <em>*</em></label><input type="date" id="staffBatchDate"></div>
+                    <div class="form-row"><label>状态</label>
+                        <select id="staffBatchShiftStatus"><option value="在岗">在岗</option><option value="下班">下班</option><option value="休息">休息</option></select>
+                    </div>
+                    <div class="form-row"><label>开始时间</label><input type="time" id="staffBatchStart" value="09:00"></div>
+                    <div class="form-row"><label>结束时间</label><input type="time" id="staffBatchEnd" value="18:00"></div>
+                </div>
+                <div class="form-row"><label>备注</label><input type="text" id="staffBatchRemark" placeholder="批量排班说明，如：元旦值班、周末调休"></div>
+                <div class="sub-text" style="margin:6px 0;">未来日期排班到当天才生效，不影响当前状态</div>
+            </div>
+            <div id="staffBatchStatusFields" style="display:none;">
+                <div class="form-row"><label>今日状态</label>
+                    <select id="staffBatchTodayStatus"><option value="在岗">在岗</option><option value="下班">下班</option><option value="休息">休息</option></select>
+                </div>
+                <div class="sub-text" style="margin:6px 0;">只修改今天的在岗状态，不影响已排的未来班次</div>
+            </div>
+            <div id="staffBatchDeleteTip" class="sub-text" style="display:none;margin:6px 0;color:#b91c1c;">删除后员工档案不可恢复；已关联登录账号的员工会被拦截，需先解除关联。</div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('staffBatchModal')">取消</button>
+            <button class="btn btn-success" id="staffBatchSubmitBtn" onclick="submitStaffBatch()">执行批量排班</button>
+        </div>
+    </div>
+</div>

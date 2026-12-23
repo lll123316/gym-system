@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 员工排班 ==================== -->
+<div class="page" id="page-shift">
+    <div class="page-header">
+        <h2>🗓️ 员工排班</h2>
+        <div class="tools">
+            <input type="text" id="shiftSearchInput" placeholder="姓名 / 岗位 / 状态" onkeyup="if(event.key==='Enter') loadShifts()">
+            <button class="btn btn-primary" onclick="loadShifts()">搜索</button>
+            <button class="btn btn-default" onclick="resetShiftSearch()">重置</button>
+            <button class="btn btn-default" onclick="loadShifts()">刷新</button>
+            <button class="btn btn-primary" onclick="showShiftModal()">＋ 新增排班</button>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr><th>日期</th><th>员工</th><th>岗位</th><th>班次时间</th><th>状态</th><th>操作</th></tr>
+                </thead>
+                <tbody id="shiftTableBody"><tr><td colspan="6" class="empty-tip">加载中...</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="shiftPager"></div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 员工账号编辑 ==================== -->
+<div class="modal" id="userModal">
+    <div class="modal-box">
+        <div class="modal-head"><span id="userModalTitle">新增账号</span><button class="x" onclick="closeModal('userModal')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="userId" value="0">
+            <div class="form-grid">
+                <div class="form-row"><label>登录账号 <em>*</em></label><input type="text" id="userUsername" maxlength="30" placeholder="用于登录"></div>
+                <div class="form-row"><label>姓名</label><input type="text" id="userRealName" maxlength="30" placeholder="显示名称"></div>
+                <div class="form-row"><label>角色</label>
+                    <select id="userRole">
+                        <option value="admin">店长</option>
+                        <option value="staff">前台</option>
+                        <option value="coach">教练</option>
+                        <option value="consultant">会籍</option>
+                    </select>
+                </div>
+                <div class="form-row"><label>关联员工</label><select id="userStaffId"><option value="0">不关联</option></select></div>
+                <div class="form-row"><label id="userPasswordLabel">初始密码</label><input type="password" id="userPassword" maxlength="30" placeholder="留空默认 123456"></div>
+                <div class="form-row"><label>状态</label>
+                    <select id="userStatus"><option value="1">启用</option><option value="0">停用</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('userModal')">取消</button>
+            <button class="btn btn-success" onclick="saveUser()">保存账号</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 商品管理 ==================== -->
+<div class="modal" id="productModal">
+    <div class="modal-box">
+<div class="modal-head"><span id="productModalTitle">新增商品</span><button class="x" onclick="closeModal('productModal')">×</button></div>
+<div class="modal-body">
+    <input type="hidden" id="productId" value="0">
+    <div class="form-grid">
+        <div class="form-row"><label>商品名称 <em>*</em></label><input type="text" id="productName" placeholder="如：矿泉水"></div>
+        <div class="form-row"><label>分类</label>
+            <select id="productCategory"><option value="饮料">饮料</option><option value="补剂">补剂</option><option value="用品">用品</option><option value="其他">其他</option></select>
+        </div>
+        <div class="form-row"><label>售价 <em>*</em></label><input type="number" id="productPrice" min="0" step="0.01" placeholder="0.00"></div>
+        <div class="form-row"><label>单位</label><input type="text" id="productUnit" value="件"></div>
+        <div class="form-row"><label>是否热销</label>
+            <select id="productHot"><option value="1">热销（前台展示）</option><option value="0">普通</option></select>
+        </div>
+    </div>
+</div>
+<div class="modal-foot">
+    <button class="btn btn-default" onclick="closeModal('productModal')">取消</button>
+    <button class="btn btn-success" onclick="saveProduct()">保存商品</button>
+</div>
+    </div>
+</div>

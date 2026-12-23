@@ -1,0 +1,30 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 交班日结 ==================== -->
+<div class="page" id="page-handover">
+    <div class="page-header">
+        <h2>🧮 交班日结</h2>
+        <div class="tools">
+            <button class="btn btn-default" onclick="loadHandoverPreview()">刷新</button>
+        </div>
+    </div>
+    <div class="stat-cards" id="hoKpis"><div class="empty-tip" style="grid-column:1/-1;">加载中...</div></div>
+    <div class="ov-grid">
+        <div class="panel">
+            <div class="panel-head"><h3>本班次明细</h3><span class="sub" id="hoPeriod"></span></div>
+            <div class="panel-body" id="hoBreakdown"></div>
+            <div class="panel-body">
+                <div class="form-row"><label>交班备注</label><input type="text" id="handoverRemark" placeholder="现金清点等（可选）"></div>
+                <div style="text-align:right;"><button class="btn btn-success" onclick="saveHandover()">确认交班（日结）</button></div>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-head"><h3>历史交班记录</h3></div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>交班时间</th><th>操作人</th><th class="text-right">订单</th><th class="text-right">收款</th><th class="text-right">退款</th><th class="text-right">实收</th><th class="text-right">现金</th><th>备注</th></tr></thead>
+                    <tbody id="hoHistoryBody"><tr><td colspan="8" class="empty-tip">加载中...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

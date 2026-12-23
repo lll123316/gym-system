@@ -1,0 +1,26 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 员工管理 ==================== -->
+<div class="page" id="page-staff">
+    <div class="page-header">
+        <h2>👔 员工管理</h2>
+        <div class="tools">
+            <input type="text" id="staffSearchInput" placeholder="姓名 / 岗位 / 手机号 / 状态" onkeyup="if(event.key==='Enter') loadAdminStaff()">
+            <button class="btn btn-primary" onclick="loadAdminStaff()">搜索</button>
+            <button class="btn btn-default" onclick="resetStaffSearch()">重置</button>
+            <button class="btn btn-default" onclick="loadAdminStaff(true)">刷新</button>
+            <button class="btn btn-primary" onclick="openStaffForm()">＋ 新增员工</button>
+            <button class="btn btn-default" onclick="openStaffDaily()">📅 每日排班汇总</button>
+            <button class="btn btn-primary" id="staffBatchBtn" onclick="openStaffBatch()">☰ 批量管理</button>
+            <span class="sub-text" id="staffSelectHint" style="align-self:center;"></span>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th style="width:34px;"><input type="checkbox" id="staffCheckAll" title="全选本页" onclick="toggleStaffPageAll(this.checked)"></th><th>姓名</th><th>岗位</th><th>手机号</th><th>今日班次</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="adminStaffBody"><tr><td colspan="7" class="empty-tip">加载中...</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="staffPager"></div>
+    </div>
+</div>

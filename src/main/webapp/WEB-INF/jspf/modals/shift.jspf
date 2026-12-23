@@ -1,0 +1,27 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 排班 ==================== -->
+<div class="modal" id="shiftModal">
+    <div class="modal-box">
+<div class="modal-head"><span id="shiftModalTitle">新增排班</span><button class="x" onclick="closeModal('shiftModal')">×</button></div>
+<div class="modal-body">
+    <input type="hidden" id="shiftId" value="0">
+    <div class="form-grid">
+        <div class="form-row"><label>员工姓名 <em>*</em></label><input type="text" id="shiftEmployee" placeholder="员工姓名"></div>
+        <div class="form-row"><label>岗位</label>
+            <select id="shiftPosition"><option value="前台">前台</option><option value="教练">教练</option><option value="保洁">保洁</option><option value="店长">店长</option></select>
+        </div>
+        <div class="form-row"><label>排班日期 <em>*</em></label><input type="date" id="shiftDate"></div>
+        <div class="form-row"><label>状态</label>
+            <select id="shiftStatus"><option value="在岗">在岗</option><option value="已下班">已下班</option><option value="休息">休息</option></select>
+        </div>
+        <div class="form-row"><label>开始时间 <em>*</em></label><input type="time" id="shiftStart" value="09:00"></div>
+        <div class="form-row"><label>结束时间 <em>*</em></label><input type="time" id="shiftEnd" value="18:00"></div>
+    </div>
+    <div class="form-row"><label>备注</label><input type="text" id="shiftRemark" placeholder="请假原因、调休说明等"></div>
+</div>
+<div class="modal-foot">
+    <button class="btn btn-default" onclick="closeModal('shiftModal')">取消</button>
+    <button class="btn btn-success" onclick="saveShift()">保存排班</button>
+</div>
+    </div>
+</div>

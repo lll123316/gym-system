@@ -1,0 +1,24 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 场地管理 ==================== -->
+<div class="modal" id="roomModal">
+    <div class="modal-box">
+<div class="modal-head"><span id="roomModalTitle">新增场地</span><button class="x" onclick="closeModal('roomModal')">×</button></div>
+<div class="modal-body">
+    <input type="hidden" id="roomId" value="0">
+    <div class="form-grid">
+        <div class="form-row"><label>场地名称 <em>*</em></label><input type="text" id="roomName" placeholder="如：瑜伽室2号"></div>
+        <div class="form-row"><label>场地类型</label>
+            <select id="roomType"><option value="瑜伽室">瑜伽室</option><option value="拳击房">拳击房</option><option value="私教室">私教室</option><option value="团操房">团操房</option><option value="其他">其他</option></select>
+        </div>
+        <div class="form-row"><label>状态</label>
+            <select id="roomStatus"><option value="1">启用（课程排期可选）</option><option value="0">停用</option></select>
+        </div>
+    </div>
+    <div class="form-row"><label>备注</label><input type="text" id="roomRemark" placeholder="场地用途说明"></div>
+</div>
+<div class="modal-foot">
+    <button class="btn btn-default" onclick="closeModal('roomModal')">取消</button>
+    <button class="btn btn-success" onclick="saveRoom()">保存场地</button>
+</div>
+    </div>
+</div>

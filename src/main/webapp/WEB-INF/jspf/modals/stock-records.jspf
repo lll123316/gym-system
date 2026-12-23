@@ -1,0 +1,18 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 库存流水 ==================== -->
+<div class="modal" id="stockRecordsModal">
+    <div class="modal-box wide">
+        <div class="modal-head"><span id="stockRecordsTitle">库存流水</span><button class="x" onclick="closeModal('stockRecordsModal')">×</button></div>
+        <div class="modal-body">
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>时间</th><th>商品</th><th>类型</th><th>变动</th><th>结余</th><th>操作人</th><th>备注</th></tr></thead>
+                    <tbody id="stockRecordsBody"><tr><td colspan="7" class="empty-tip">加载中...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('stockRecordsModal')">关闭</button>
+        </div>
+    </div>
+</div>

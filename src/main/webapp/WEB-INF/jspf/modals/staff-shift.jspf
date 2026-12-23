@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 员工排班 ==================== -->
+<div class="modal" id="staffShiftModal">
+    <div class="modal-box">
+        <div class="modal-head"><span id="staffShiftTitle">排班</span><button class="x" onclick="closeModal('staffShiftModal')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="staffShiftStaffId" value="0">
+            <div class="form-grid">
+                <div class="form-row"><label>排班日期 <em>*</em></label><input type="date" id="staffShiftDate" onchange="onStaffShiftDateChange()"></div>
+                <div class="form-row"><label>状态</label>
+                    <select id="staffShiftStatus"><option value="在岗">在岗</option><option value="下班">下班</option><option value="休息">休息</option></select>
+                </div>
+                <div class="form-row"><label>开始时间</label><input type="time" id="staffShiftStart" value="09:00"></div>
+                <div class="form-row"><label>结束时间</label><input type="time" id="staffShiftEnd" value="18:00"></div>
+            </div>
+            <div class="form-row"><label>备注</label><input type="text" id="staffShiftRemark" placeholder="请假原因、调休说明等"></div>
+            <div class="sub-text" style="margin:10px 0 6px;">未来日期排班到当天才生效，不影响当前状态</div>
+            <div id="staffShiftList"></div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('staffShiftModal')">取消</button>
+            <button class="btn btn-success" onclick="saveStaffShift()">保存排班</button>
+        </div>
+    </div>
+</div>

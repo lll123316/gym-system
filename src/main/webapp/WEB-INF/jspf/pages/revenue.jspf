@@ -1,0 +1,61 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 营收订单 ==================== -->
+<div class="page" id="page-revenue">
+    <div class="page-header">
+        <h2>💰 营收与订单</h2>
+    </div>
+    <div class="stat-cards" id="revenueMetrics"></div>
+    <div class="panel revenue-stats-panel">
+        <div class="panel-head">
+            <h3><i>📊</i>营收统计<span class="sub">仅统计已支付订单</span></h3>
+            <div class="revenue-stats-tools">
+                <div class="seg-tabs">
+                    <button type="button" class="seg-tab active" id="statTabDay" onclick="switchRevenueStatPeriod('day')">日统计</button>
+                    <button type="button" class="seg-tab" id="statTabMonth" onclick="switchRevenueStatPeriod('month')">月统计</button>
+                </div>
+                <input type="date" id="revenueStatDate" onchange="loadRevenueStats()" title="选择统计日期">
+                <input type="month" id="revenueStatMonth" onchange="loadRevenueStats()" title="选择统计月份" style="display:none;">
+                <button type="button" class="btn btn-sm btn-primary" onclick="loadRevenueStats()">统计</button>
+            </div>
+        </div>
+        <div class="panel-body" id="revenueStatsBody">
+            <div class="empty-tip">加载中...</div>
+        </div>
+    </div>
+    <div class="panel revenue-stats-panel">
+        <div class="panel-head">
+            <h3><i>🛍️</i>商品 / 套餐销售统计<span class="sub">仅统计已支付订单</span></h3>
+            <div class="revenue-stats-tools">
+                <select id="itemSalesSelect" onchange="loadItemSales()" title="按单品筛选">
+                    <option value="">全部商品与套餐</option>
+                </select>
+                <input type="date" id="itemSalesDate" onchange="loadItemSales()" title="统计日期">
+                <input type="month" id="itemSalesMonth" onchange="loadItemSales()" title="统计月份">
+                <button type="button" class="btn btn-sm btn-primary" onclick="loadItemSales()">统计</button>
+            </div>
+        </div>
+        <div class="panel-body" id="itemSalesBody">
+            <div class="empty-tip">加载中...</div>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="panel-head">
+            <h3><i>🧾</i>订单流水</h3>
+            <div class="order-query-tools">
+                <span class="sub">点击行查看明细</span>
+                <input type="text" id="orderSearchInput" placeholder="订单号 / 会员 / 教练 / 会籍 / 操作员" onkeydown="if(event.key==='Enter') loadRevenuePage()">
+                <button class="btn btn-default btn-sm" onclick="loadRevenuePage()">搜索</button>
+                <button class="btn btn-primary btn-sm" onclick="loadRevenuePage()">刷新</button>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr><th>订单号</th><th>类型</th><th>会员</th><th>商品明细</th><th>金额</th><th>支付方式</th><th>状态</th><th>操作员</th><th>教练/会籍</th><th>时间</th><th>操作</th></tr>
+                </thead>
+                <tbody id="orderTableBody"><tr><td colspan="11" class="empty-tip">加载中...</td></tr></tbody>
+            </table>
+        </div>
+        <div class="pager" id="orderPager"></div>
+    </div>
+</div>

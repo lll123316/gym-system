@@ -1,0 +1,30 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 员工主档编辑 ==================== -->
+<div class="modal" id="staffModal">
+    <div class="modal-box">
+        <div class="modal-head"><span id="staffModalTitle">新增员工</span><button class="x" onclick="closeModal('staffModal')">×</button></div>
+        <div class="modal-body">
+            <input type="hidden" id="staffId" value="0">
+            <div class="form-grid">
+                <div class="form-row"><label>姓名 <em>*</em></label><input type="text" id="staffName" maxlength="30"></div>
+                <div class="form-row"><label>岗位</label>
+                    <select id="staffPosition">
+                        <option value="教练">教练</option>
+                        <option value="会籍">会籍</option>
+                        <option value="前台">前台</option>
+                        <option value="店长">店长</option>
+                        <option value="保洁">保洁</option>
+                    </select>
+                </div>
+                <div class="form-row"><label>手机号</label><input type="text" id="staffPhone" maxlength="20"></div>
+                <div class="form-row"><label>状态</label>
+                    <select id="staffStatus"><option value="1">在职</option><option value="0">离职</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-default" onclick="closeModal('staffModal')">取消</button>
+            <button class="btn btn-success" onclick="saveStaff()">保存员工</button>
+        </div>
+    </div>
+</div>

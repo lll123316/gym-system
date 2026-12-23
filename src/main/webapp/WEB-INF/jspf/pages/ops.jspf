@@ -1,0 +1,80 @@
+<%@ page pageEncoding="UTF-8" %>
+<!-- ==================== 运营管理 ==================== -->
+<div class="page" id="page-ops">
+    <div class="page-header"><h2>⚙️ 运营管理</h2></div>
+    <!-- 运营管理：库存 / 优惠券 / 账号 / 员工 / 操作日志 -->
+    <div class="panel">
+        <div class="panel-head">
+            <span class="sub" id="adminPanelHint"></span>
+        </div>
+        <div class="chip-row" id="adminTabs">
+            <button class="chip-btn active" data-admin-tab="stock" onclick="switchAdminTab('stock')">📦 库存</button>
+            <button class="chip-btn" data-admin-tab="coupon" onclick="switchAdminTab('coupon')">🎟️ 优惠券</button>
+            <button class="chip-btn" data-admin-tab="user" onclick="switchAdminTab('user')">🔑 员工账号</button>
+            <button class="chip-btn" data-admin-tab="log" onclick="switchAdminTab('log')">📝 操作日志</button>
+        </div>
+
+        <div class="admin-tab-panel" id="adminTab-stock" style="display:block;">
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>商品</th><th>分类</th><th class="text-right">售价</th><th class="text-right">成本</th><th class="text-right">库存</th><th class="text-right">预警值</th><th>状态</th><th>操作</th></tr></thead>
+                    <tbody id="adminStockBody"><tr><td colspan="8" class="empty-tip">加载中...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="admin-tab-panel" id="adminTab-coupon" style="display:none;">
+            <div class="panel-head" style="padding-left:0;padding-right:0;">
+                <span class="sub">满减 / 折扣券，收银台输入券码核销</span>
+                <button class="btn btn-sm btn-success" onclick="openCouponForm()">＋ 新增优惠券</button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>券码</th><th>名称</th><th>优惠</th><th class="text-right">门槛</th><th class="text-right">已用 / 发放</th><th>有效期</th><th>状态</th><th>操作</th></tr></thead>
+                    <tbody id="adminCouponBody"><tr><td colspan="8" class="empty-tip">加载中...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="admin-tab-panel" id="adminTab-user" style="display:none;">
+            <div class="panel-head" style="padding-left:0;padding-right:0;">
+                <span class="sub">店长：全部权限 · 前台：收银/核销/会员/线索/交班 · 教练：排课/会员查询 · 会籍：线索/会员/排课</span>
+                <button class="btn btn-sm btn-success" onclick="openUserForm()">＋ 新增账号</button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>登录账号</th><th>姓名</th><th>角色</th><th>关联员工</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead>
+                    <tbody id="adminUserBody"><tr><td colspan="7" class="empty-tip">加载中...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="admin-tab-panel" id="adminTab-log" style="display:none;">
+            <div class="panel-head" style="padding-left:0;padding-right:0;gap:8px;">
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <select id="adminLogModule" onchange="loadAdminLogs()">
+                        <option value="">全部模块</option>
+                        <option value="收银">收银</option>
+                        <option value="会员">会员</option>
+                        <option value="会员卡">会员卡</option>
+                        <option value="线索">线索</option>
+                        <option value="账号">账号</option>
+                        <option value="员工">员工</option>
+                        <option value="优惠券">优惠券</option>
+                        <option value="库存">库存</option>
+                        <option value="交班">交班</option>
+                        <option value="订单">订单</option>
+                    </select>
+                    <input type="text" id="adminLogKeyword" placeholder="操作人 / 动作 / 对象 / 详情" onkeydown="if(event.key==='Enter') loadAdminLogs()">
+                    <button class="btn btn-sm btn-default" onclick="loadAdminLogs()">查询</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>时间</th><th>操作人</th><th>模块</th><th>动作</th><th>对象</th><th>详情</th></tr></thead>
+                    <tbody id="adminLogBody"><tr><td colspan="6" class="empty-tip">加载中...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
