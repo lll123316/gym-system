@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+<% if (!dbAvailable) { %>
+<div style="position:fixed;top:0;left:0;right:0;z-index:3000;background:#b91c1c;color:#fff;padding:8px 16px;font-size:12px;">
+    数据库连接失败，页面仅展示界面。请检查 db.properties 与 MySQL 服务，并执行 sql/schema.sql。
+    <a href="check_db.jsp" style="color:#fde68a;margin-left:8px;">前往检查</a>
+</div>
+<% } %>

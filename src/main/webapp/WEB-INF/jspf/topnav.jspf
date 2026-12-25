@@ -1,0 +1,17 @@
+<%@ page pageEncoding="UTF-8" %>
+<header class="top-nav">
+    <button type="button" class="menu-toggle" id="sideToggle" onclick="toggleSideNav()" title="收起菜单">☰ 菜单</button>
+    <div class="brand">🏋️ <span>FIT</span> 健身房工作台</div>
+    <div class="top-metrics">
+        <div class="metric" title="当前在场（已入场未退场）"><b id="metricInGym">0</b><small>当前在场</small></div>
+        <div class="metric" title="今日已支付订单实收"><b id="metricRevenue">¥0</b><small>今日营收</small></div>
+        <div class="metric"><b id="metricCheckIns">0</b><small>今日入场</small></div>
+        <div class="metric"><b id="metricNewMembers">0</b><small>今日新增</small></div>
+        <div class="metric" title="超时未跟进线索"><b id="metricDueLeads">0</b><small>待跟进</small></div>
+    </div>
+    <div class="top-right">
+        <span title="登录账号：<%= username %>">👤 <%= realName %> <span class="tag tag-gray" id="roleTag"></span></span>
+        <span id="clock">--:--:--</span>
+        <a href="logout">退出</a>
+    </div>
+</header>

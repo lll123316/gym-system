@@ -1,0 +1,45 @@
+<%@ page pageEncoding="UTF-8" %>
+    <aside class="side-nav" id="sideNav">
+<button class="nav-btn" data-page="overview" data-roles="admin,staff,consultant" onclick="switchPage('overview', this)">
+    <span class="ico">📊</span><span>经营看板</span>
+</button>
+<button class="nav-btn active" data-page="main" data-roles="admin,staff" onclick="switchPage('main', this)">
+    <span class="ico">🏠</span><span>前台收银</span>
+</button>
+<button class="nav-btn" data-page="checkins" data-roles="admin,staff" onclick="switchPage('checkins', this)">
+    <span class="ico">🧾</span><span>入场记录</span>
+</button>
+<button class="nav-btn" data-page="checkouts" data-roles="admin,staff" onclick="switchPage('checkouts', this)">
+    <span class="ico">🚪</span><span>退场记录</span>
+</button>
+<button class="nav-btn" data-page="schedule" data-roles="admin,staff,coach,consultant" onclick="switchPage('schedule', this)">
+    <span class="ico">📅</span><span>课程排期</span>
+</button>
+<button class="nav-btn" data-page="member" data-roles="admin,staff,coach,consultant" onclick="switchPage('member', this)">
+    <span class="ico">👥</span><span>会员管理</span>
+</button>
+<button class="nav-btn" data-page="staff" data-roles="admin,staff" onclick="switchPage('staff', this)">
+    <span class="ico">👔</span><span>员工管理</span>
+</button>
+<button class="nav-btn" data-page="leads" data-roles="admin,staff,consultant" onclick="switchPage('leads', this)">
+    <span class="ico">🎯</span><span>线索跟进</span>
+</button>
+<button class="nav-btn" data-page="revenue" data-roles="admin,staff" onclick="switchPage('revenue', this)">
+    <span class="ico">💰</span><span>营收订单</span>
+</button>
+<button class="nav-btn" data-page="reports" data-roles="admin" onclick="switchPage('reports', this)">
+    <span class="ico">📈</span><span>经营报表</span>
+</button>
+<button class="nav-btn" data-page="handover" data-roles="admin,staff" onclick="switchPage('handover', this)">
+    <span class="ico">🧮</span><span>交班日结</span>
+</button>
+<button class="nav-btn" data-page="shift" data-roles="admin" onclick="switchPage('shift', this)">
+    <span class="ico">🗓️</span><span>员工排班</span>
+</button>
+<button class="nav-btn" data-page="manage" data-roles="admin,staff" onclick="switchPage('manage', this)">
+    <span class="ico">⚙️</span><span>后台管理</span>
+</button>
+<button class="nav-btn" data-page="ops" data-roles="admin" onclick="switchPage('ops', this)">
+    <span class="ico">🧰</span><span>运营管理</span>
+</button>
+    </aside>
